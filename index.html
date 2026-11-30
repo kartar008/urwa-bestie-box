@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff3f7">
+  <title>Urwa's Bestie Box ✨</title>
+  <style>
+    :root{--pink:#ff6f9f;--deep:#a83d70;--ink:#4d3442;--cream:#fff9fb;--line:#f6d7e3}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);
+      background:radial-gradient(circle at 10% 10%,#ffe1ec 0,transparent 28%),radial-gradient(circle at 90% 20%,#e8e3ff 0,transparent 25%),linear-gradient(135deg,#fff8fb,#fff1f6);
+      overflow-x:hidden}
+    .sparkles{position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#ff91b5 1px,transparent 1px);background-size:34px 34px}
+    main{width:min(900px,92%);margin:0 auto;padding:42px 0 70px;position:relative}
+    header{text-align:center;padding:28px 12px 20px}
+    .eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--deep);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:clamp(2.3rem,8vw,4.7rem);line-height:1.02;margin:18px 0 12px;color:#a83d70;letter-spacing:-.05em}
+    .subtitle{font-size:1.05rem;line-height:1.7;max-width:570px;margin:0 auto;color:#77596a}
+    .intro{margin:24px auto 30px;background:#ffffffb8;border:1px solid var(--line);border-radius:22px;padding:18px;max-width:650px;box-shadow:0 12px 35px #b94b7710}
+    .progress-wrap{max-width:650px;margin:0 auto 18px;text-align:left}
+    .progress-label{display:flex;justify-content:space-between;font-size:.82rem;color:#8d6378;margin-bottom:8px}
+    .bar{height:9px;background:#f8dce7;border-radius:20px;overflow:hidden}
+    .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8db3,#ba6ce0);border-radius:20px;transition:width .4s}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px;margin:0 auto}
+    .tile{border:1px solid var(--line);background:#fffdfedb;border-radius:22px;padding:20px;text-align:left;min-height:155px;cursor:pointer;color:inherit;box-shadow:0 9px 25px #a83d700d;transition:transform .2s,box-shadow .2s}
+    .tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px #a83d701b}
+    .tile:focus-visible,.close:focus-visible{outline:3px solid #bb78d6;outline-offset:3px}
+    .tile .emoji{font-size:2rem;display:block;margin-bottom:12px}
+    .tile strong{font-size:1.05rem;display:block;margin-bottom:6px}
+    .tile small{color:#98788a;font-size:.85rem}
+    .tile.opened{background:#fff4f8;border-color:#f1b6ce}
+    .tile.opened small{color:#a64e78}
+    .note{max-width:720px;margin:18px auto 0;text-align:center;color:#997b8b;font-size:.82rem;line-height:1.6}
+    footer{text-align:center;margin-top:36px;color:#a17e91;font-size:.85rem}
+    .modal{position:fixed;inset:0;background:#43233480;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+    .modal.show{display:flex}
+    .paper{width:min(520px,100%);background:linear-gradient(145deg,#fff,#fff6fa);border:1px solid #f4d2df;border-radius:26px;padding:30px 26px 25px;box-shadow:0 25px 80px #35142640;position:relative;animation:pop .25s ease-out}
+    @keyframes pop{from{transform:translateY(12px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+    .paper .big{font-size:2.7rem}
+    .paper h2{color:#a83d70;margin:12px 0}
+    .paper p{font-size:1.05rem;line-height:1.8;color:#654b5a;white-space:pre-line}
+    .close{border:0;border-radius:99px;background:#a83d70;color:white;padding:11px 19px;font-weight:700;cursor:pointer;margin-top:12px}
+    .confetti{position:fixed;top:-20px;z-index:10;pointer-events:none;animation:fall 3s linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:.1}}
+    @media(max-width:560px){main{padding-top:22px}.grid{grid-template-columns:1fr}.tile{min-height:125px}.paper{padding:25px 21px}}
+  </style>
+</head>
+<body>
+<div class="sparkles"></div>
+<main>
+  <header>
+    <span class="eyebrow">A little best-friend surprise ✨</span>
+    <h1>Urwa's<br>Bestie Box 💗</h1>
+    <p class="subtitle">Five little notes, made to remind you that you're appreciated, hilarious, and an important part of the story.</p>
+  </header>
+
+  <section class="intro">
+    <strong>Hey Urwa! 👋</strong><br>
+    No big speech and no awkward mushiness — just tap each box and open a tiny dose of best-friend appreciation. You can open them in any order!
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Your surprise progress</span><strong id="count">0 / 5 opened</strong></div>
+    <div class="bar"><span id="bar"></span></div>
+  </div>
+
+  <section class="grid" aria-label="Five friendship surprises">
+    <button class="tile" data-note="0"><span class="emoji">😂</span><strong>Official Laugh Pass</strong><small>Tap to open your first note</small></button>
+    <button class="tile" data-note="1"><span class="emoji">🌟</span><strong>Why You're Great</strong><small>A small reminder, just because</small></button>
+    <button class="tile" data-note="2"><span class="emoji">🫶</span><strong>Friendship Checklist</strong><small>Some things worth appreciating</small></button>
+    <button class="tile" data-note="3"><span class="emoji">🎁</span><strong>Random Bestie Award</strong><small>There is a very important award inside</small></button>
+    <button class="tile" data-note="4" style="grid-column:1/-1"><span class="emoji">💌</span><strong>The Final Note</strong><small>Save this one for whenever you need a smile</small></button>
+  </section>
+  <p class="note">Made with friendship, good vibes, and absolutely zero romance. 😄</p>
+  <footer>Built especially for Urwa · from Kartar ✨</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="paper">
+    <div class="big" id="modalEmoji">💗</div>
+    <h2 id="modalTitle">A little note</h2>
+    <p id="modalText"></p>
+    <button class="close" id="close">Back to the boxes</button>
+  </div>
+</div>
+
+<script>
+  // Feel free to edit these five notes and make them more personal.
+  const notes = [
+    {emoji:"😂", title:"Official Laugh Pass", text:"Congratulations! 🎉\n\nYou have been granted unlimited permission to laugh at my jokes — even the terrible ones.\n\nTerms and conditions: I may still say “that was funny” when it clearly wasn't."},
+    {emoji:"🌟", title:"Why You're Great", text:"You're genuinely a good person to have around. You bring your own energy, your own humour, and your own way of making ordinary moments more fun.\n\nDon't forget that you're appreciated. Keep being your awesome self!"},
+    {emoji:"🫶", title:"Friendship Checklist", text:"✓ Someone worth checking in on\n✓ Someone who deserves good things\n✓ Someone who can make a normal day better\n✓ Someone I’m glad I got to know\n\nAll boxes checked. No retakes needed. 😌"},
+    {emoji:"🏆", title:"The Certified Bestie Award", text:"This award goes to Urwa Asif for outstanding achievement in being herself. 🏆\n\nPrize includes: unlimited good wishes, a lifetime supply of friendly teasing, and absolutely no responsibilities attached to this award."},
+    {emoji:"💌", title:"One Last Thing", text:"Hey Urwa,\n\nJust wanted to say I'm glad we're friends. I hope life brings you loads of happiness, success, good people, and reasons to smile.\n\nKeep shining, keep laughing, and never stop being you.\n\n— Kartar 🤝"}
+  ];
+  const tiles = [...document.querySelectorAll(".tile")];
+  const modal = document.getElementById("modal");
+  const opened = new Set();
+  let lastTile = null;
+
+  function updateProgress(){
+    const n = opened.size;
+    document.getElementById("count").textContent = `${n} / 5 opened`;
+    document.getElementById("bar").style.width = `${n*20}%`;
+  }
+  function celebrate(){
+    const symbols=["✨","💗","🌸","⭐","🎉"];
+    for(let i=0;i<18;i++){
+      const bit=document.createElement("span");
+      bit.className="confetti";
+      bit.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      bit.style.left=Math.random()*100+"vw";
+      bit.style.animationDelay=Math.random()*.8+"s";
+      bit.style.fontSize=(14+Math.random()*16)+"px";
+      document.body.appendChild(bit);
+      setTimeout(()=>bit.remove(),4000);
+    }
+  }
+  function openNote(index,tile){
+    const note=notes[index]; lastTile=tile;
+    document.getElementById("modalEmoji").textContent=note.emoji;
+    document.getElementById("modalTitle").textContent=note.title;
+    document.getElementById("modalText").textContent=note.text;
+    modal.classList.add("show");
+    if(!opened.has(index)){
+      opened.add(index); tile.classList.add("opened");
+      tile.querySelector("small").textContent="Opened ✓";
+      updateProgress();
+      if(opened.size===5) celebrate();
+    }
+    document.getElementById("close").focus();
+  }
+  function closeModal(){
+    modal.classList.remove("show");
+    if(lastTile) lastTile.focus();
+  }
+  tiles.forEach(tile=>tile.addEventListener("click",()=>openNote(Number(tile.dataset.note),tile)));
+  document.getElementById("close").addEventListener("click",closeModal);
+  modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("show"))closeModal()});
+</script>
+</body>
+</html>
